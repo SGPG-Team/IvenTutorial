@@ -1,3 +1,8 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/ReMap.html", "destination": "/src/replay/index.html" },
+    { "source": "/replays", "destination": "/src/replay/index.html" },
+    { "source": "/replays/:game", "destination": "/src/replay/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IVEN REPLAY · Просмотр матча</title>
+<link rel="stylesheet" href="/src/replay/replay.css">
+</head><body class="idle">
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" fill="none"><path fill="currentColor" d="M1 10 18 2l17 8-17 8zM1 17l5-2.4L18 20l12-5.4 5 2.4-17 8zM1 24l5-2.4L18 27l12-5.4 5 2.4-17 8z"/></svg>IVEN REPLAY</div>
+<div class="file"><button id="recent" title="Выбрать запись"><span id="fileName"></span><i data-i="down"></i></button><div id="files" class="pop" hidden></div></div>
+<div class="spacer"></div>
+<a href="/" aria-label="На главную" title="На главную">← <span>На главную</span></a>
+<button id="settings" title="Настройки"><i data-i="settings"></i><span>Настройки</span></button>
+<button class="square" id="panel" title="Показать или скрыть панель"><i data-i="panel"></i></button>
+<button class="square" id="full" title="Полный экран (F)"><i data-i="full"></i></button>
+</header>
+<main>
+<section id="stage">
+<div id="welcome">
+<h1>Записи игр</h1>
+<p id="status" role="status"></p>
+<div id="games"></div>
+</div>
+<canvas id="map" aria-label="Карта матча"></canvas>
+<div class="hud tl"><div id="clock"></div><div id="world"></div></div>
+<div class="hud tr"><svg viewBox="0 0 36 48" width="36" height="48"><text x="18" y="12" text-anchor="middle" fill="#c6d1d8" font-size="12" font-weight="bold">С</text><path d="M18 17L29 44 18 38Z" fill="#8a999e"/><path d="M18 17L7 44 18 38Z" fill="#f3f8ff"/></svg></div>
+<div class="hud bl"><div id="pos"></div><div id="ruler"></div></div>
+<div class="hud br"><div class="stack"><button id="plus" title="Приблизить"><i data-i="plus"></i></button><span id="zoom"></span><button id="minus" title="Отдалить"><i data-i="minus"></i></button></div><button id="fit" title="Вся карта (Home)"><i data-i="fit"></i></button></div>
+<button id="following" hidden></button>
+<div id="tip" hidden></div>
+</section>
+<aside>
+<nav><button class="active" id="objects">Объекты <b id="objCount"></b></button><button id="events">События <b id="evCount"></b></button><button id="chat" hidden>Чат</button></nav>
+<div id="searchBox"><i data-i="search"></i><input id="query" type="search" placeholder="Поиск по нику или ID" aria-label="Найти объект"></div>
+<div id="list"></div>
+<div id="territory"></div>
+</aside>
+</main>
+<footer>
+<div class="timeline">
+<div id="ticks"></div><div id="marks"></div>
+<input type="range" min="0" max="1" step="any" value="0" id="seek" aria-label="Перемотка">
+<div id="seekTip" hidden></div>
+</div>
+<div id="controls">
+<div class="time"><strong id="elapsed"></strong> <span>/</span> <span id="duration"></span></div>
+<div class="transport">
+<button id="back" title="Назад на 5 секунд (←)"><i data-i="back"></i></button>
+<button id="prev" title="Предыдущий кадр (,)"><i data-i="prev"></i></button>
+<button id="play" class="primary" title="Воспроизведение / пауза (пробел)"></button>
+<button id="next" title="Следующий кадр (.)"><i data-i="next"></i></button>
+<button id="forward" title="Вперёд на 5 секунд (→)"><i data-i="forward"></i></button>
+</div>
+<div class="tail"><span id="frame"></span><div class="speed"><button id="rate" title="Скорость воспроизведения"></button><div id="rates" class="pop" hidden></div></div><button id="help" class="square" title="Управление"><i data-i="keyboard"></i></button></div>
+</div>
+</footer>
+<dialog id="prefs"><div class="heading"><h2>Настройки</h2><button class="close square" title="Закрыть"><i data-i="close"></i></button></div>
+<nav id="tabs"><button class="active">Карта</button><button>Слои</button><button>Плеер</button><button>Размеры</button></nav>
+<div id="options"></div><div class="bottom"><button id="reset">Сбросить раздел</button><div class="spacer"></div><button class="primary close">Готово</button></div></dialog>
+<dialog id="manual"><div class="heading"><h2>Управление</h2><button class="close square" title="Закрыть"><i data-i="close"></i></button></div>
+<div class="manual">
+<p>Нажмите на название записи вверху, чтобы выбрать другой матч.</p>
+<dl>
+<dt>Старт и пауза</dt><dd>Пробел</dd>
+<dt>На 5 секунд</dt><dd>← &nbsp; →</dd>
+<dt>По одному кадру</dt><dd>, &nbsp; .</dd>
+<dt>Масштаб и сдвиг</dt><dd>Колесо и перетаскивание</dd>
+<dt>Следить за объектом</dt><dd>Щелчок по метке или строке</dd>
+<dt>Сбросить вид</dt><dd>Home</dd>
+<dt>Полный экран</dt><dd>F</dd>
+<dt>Снять выделение</dt><dd>Esc</dd>
+</dl><p>На шкале времени отмечены пули в цвет стрелка, <span style="color:#ff966d">РПГ</span>, <span style="color:#ffca75">ракеты</span>, <span style="color:#d2dde7">техника</span> и <span style="color:var(--accent)">захваты</span>. Нажмите на событие в списке, чтобы перейти к кадру.</p>
+</div></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="module" src="/src/replay/main.js"></script>
+</body></html>

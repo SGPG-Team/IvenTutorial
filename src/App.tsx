@@ -30,6 +30,7 @@ function HomePage() {
           <Link to="/wiki/client" className="btn btn-primary">
             Открыть вики
           </Link>
+          <a href="/replays" className="btn btn-secondary">Записи игр</a>
           <button className="btn btn-secondary" onClick={handleCopyIP}>
             IP: {serverIP}
           </button>

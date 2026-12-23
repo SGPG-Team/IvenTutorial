@@ -56,7 +56,7 @@ body {
   margin-bottom: 40px;
 }
 
-.cta-group { display: flex; gap: 16px; justify-content: center; }
+.cta-group { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
 
 .btn {
   padding: 14px 28px;
