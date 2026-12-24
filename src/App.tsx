@@ -6,6 +6,8 @@ import wikiMenu from './WikiPages';
 import './App.css';
 
 const serverIP = "SGPG.exaroton.me";
+const discordInviteUrl = "https://discord.gg/73XD7zZvwp";
+const discordLabel = "Канал ивень-инфа";
 
 function HomePage() {
   const [showToast, setShowToast] = useState(false);
@@ -34,6 +36,15 @@ function HomePage() {
           <button className="btn btn-secondary" onClick={handleCopyIP}>
             IP: {serverIP}
           </button>
+          <a
+            href={discordInviteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            style={{ maxWidth: '100%', whiteSpace: 'normal' }}
+          >
+            Discord: {discordInviteUrl} ({discordLabel})
+          </a>
         </div>
       </main>
 
@@ -81,7 +92,7 @@ function MarkdownRenderer({ path }: { path: string }) {
     return <p className="wiki-loading">Загрузка данных...</p>;
   }
 
-return (
+  return (
     <ReactMarkdown 
       remarkPlugins={[remarkGfm]}
       components={{
