@@ -41,9 +41,11 @@ function HomePage() {
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-secondary"
-            style={{ maxWidth: '100%', whiteSpace: 'normal' }}
+            style={{ maxWidth: '100%', whiteSpace: 'normal', textDecoration: 'none' }}
           >
-            Discord: {discordInviteUrl} ({discordLabel})
+            Discord:{' '}
+            <span style={{ textDecoration: 'underline' }}>{discordInviteUrl}</span>{' '}
+            ({discordLabel})
           </a>
         </div>
       </main>
